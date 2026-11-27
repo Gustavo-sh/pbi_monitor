@@ -1,8 +1,12 @@
 import requests
 import time
+from dotenv import load_dotenv
+import os
 
-NOVO_TELEGRAM_BOT_TOKEN = "8427382302:AAGLT0_8PrmhelsWPpbX1Te2rCQ0ZOBETog"
-NOVO_TELEGRAM_CHAT_ID=-5275539166
+load_dotenv(r"C:\GitHub\pbi_monitor")
+
+NOVO_TELEGRAM_BOT_TOKEN = os.getenv("NOVO_TELEGRAM_BOT_TOKEN")
+NOVO_TELEGRAM_CHAT_ID = os.getenv("NOVO_TELEGRAM_CHAT_ID")
 
 def notify_telegram(msg):
     url = f"https://api.telegram.org/bot{NOVO_TELEGRAM_BOT_TOKEN}/sendMessage"
@@ -20,9 +24,6 @@ def notify_telegram(msg):
             return
 
         except requests.exceptions.RequestException as e:
-            print(f"Tentativa {tentativa + 1} falhou: {e}")
 
             if tentativa < 2:
                 time.sleep(5)
-
-    print("Não foi possível enviar mensagem ao Telegram.")
